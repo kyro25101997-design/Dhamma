@@ -14,7 +14,7 @@ from google.genai import types
 load_dotenv()
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("myanmar-audio-fetcher")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 COLLECTION = os.getenv("FIRESTORE_COLLECTION", "media_catalog")
 MAX_RESULTS = max(1, min(int(os.getenv("MAX_RESULTS_PER_QUERY", "8")), 20))
 MAX_PAGES = max(1, min(int(os.getenv("MAX_PAGES_PER_RUN", "35")), 100))
