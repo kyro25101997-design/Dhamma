@@ -1,0 +1,7 @@
+beautifulsoup4>=4.12,<5
+ddgs>=9.0
+feedparser>=6.0,<7
+firebase-admin>=6.5,<8
+google-genai>=1.0,<3
+python-dotenv>=1.0,<2
+requests>=2.32,<3
