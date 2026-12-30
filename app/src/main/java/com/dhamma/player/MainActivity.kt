@@ -200,7 +200,7 @@ private fun DhammaScreen(
     var isPlaying by remember { mutableStateOf(false) }
     var seekFraction by remember { mutableFloatStateOf(0f) }
     var isSeeking by remember { mutableStateOf(false) }
-    var selectedSection by remember { mutableStateOf(LibrarySection.DHAMMA) }
+    var selectedSection by remember { mutableStateOf(LibrarySection.AUDIOBOOK) }
     var libraryItems by remember { mutableStateOf<List<LibraryItem>>(emptyList()) }
     var currentLibraryItem by remember { mutableStateOf<LibraryItem?>(null) }
     var isFullscreenVideo by remember { mutableStateOf(false) }
@@ -367,7 +367,7 @@ private fun DhammaScreen(
                 )
                 if (sectionItems.isEmpty()) {
                     Text(
-                        if (loading) "အကြောင်းအရာများ ရယူနေပါတယ်…" else "Direct ဖွင့်နိုင်သော ဖိုင် မတွေ့သေးပါ။ ပြန်လည်ရယူရန် Refresh ကိုနှိပ်ပါ။",
+                        if (loading) "အကြောင်းအရာများ ရယူနေပါတယ်…" else "တိုက်ရိုက်ဖွင့်နိုင်သော အသံဖိုင် မတွေ့သေးပါ။ အောက်ပါ Channel များမှ နားဆင်နိုင်ပါတယ်။",
                         color = WarmWhite.copy(alpha = .7f),
                         modifier = Modifier.padding(vertical = 12.dp)
                     )
@@ -408,6 +408,39 @@ private fun DhammaScreen(
                                     IconButton(onClick = { onLibraryDownload(item) }) {
                                         Icon(Icons.Default.Download, "တိုက်ရိုက်ဒေါင်းလုဒ်", tint = Gold)
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (selectedSection == LibrarySection.AUDIOBOOK) {
+                    Text(
+                        "မြန်မာ Audiobook Channel များ",
+                        color = Gold,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(top = 8.dp, bottom = 6.dp)
+                    )
+                    LazyColumn(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(7.dp),
+                        contentPadding = PaddingValues(bottom = 12.dp)
+                    ) {
+                        items(ExternalMediaCatalog.audiobookItems, key = { it.url }) { source ->
+                            Surface(
+                                color = Maroon,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source.url)))
+                                    }.onFailure {
+                                        Toast.makeText(context, "Link ဖွင့်မရပါ။", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            ) {
+                                Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                                    Text(source.name, color = WarmWhite, fontWeight = FontWeight.SemiBold)
+                                    Text(source.category + " • " + source.description, color = Gold.copy(alpha = .78f), fontSize = 10.sp)
+                                    Text("ပြင်ပ Platform Link • ဖွင့်ရန်နှိပ်ပါ ↗", color = WarmWhite.copy(alpha = .55f), fontSize = 10.sp)
                                 }
                             }
                         }
