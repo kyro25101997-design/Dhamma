@@ -23,8 +23,8 @@ object ExternalMediaCatalog {
         ExternalMediaSource("စာဖတ်ပြမယ် — Myanmar Audiobook", "YouTube • Audiobook", "မြန်မာအသံစာအုပ် စုစည်းမှု။", "https://www.youtube.com/@-myanmaraudiobook1802"),
         ExternalMediaSource("audio books myanmar", "YouTube • Audiobook", "အချစ်နှင့် ရသဝတ္ထု အသံစာအုပ်များ။", "https://www.youtube.com/@audiobooksmyanmar-l2g"),
         ExternalMediaSource("MM AudioBook Channel", "YouTube • Audiobook", "မြန်မာအသံစာအုပ်များ။", "https://www.youtube.com/channel/UCJsN6-SgowgoR3tCvMSpERA"),
-        ExternalMediaSource("Sharing by STZ", "YouTube • Audiobook & Book Recap", "တက်ကျမ်း၊ စီးပွားရေးနှင့် စာအုပ်အနှစ်ချုပ်များ။", "https://www.youtube.com/channel/UC4C1ZUNMoCdu-OF-HKBjrzw"),
-        ExternalMediaSource("PP Audiobook", "YouTube • Audiobook", "ဂမ္ဘီရနှင့် ဖြစ်ရပ်ဆန်းကြယ် ဇာတ်လမ်းများ။", "https://www.youtube.com/@PP_Audiobook"),
+        ExternalMediaSource("Sharing by STZ", "YouTube • Book Summary", "တက်ကျမ်း၊ စီးပွားရေးနှင့် စာအုပ်အနှစ်ချုပ်များ။", "https://www.youtube.com/channel/UC4C1ZUNMoCdu-OF-HKBjrzw"),
+        ExternalMediaSource("PP Audiobook", "YouTube • Horror", "ဂမ္ဘီရနှင့် ဖြစ်ရပ်ဆန်းကြယ် ဇာတ်လမ်းများ။", "https://www.youtube.com/@PP_Audiobook"),
         ExternalMediaSource("Podcast by Pyae Sone", "YouTube • Audiobook & Podcast", "သုတ၊ ရသ၊ ဟာသနှင့် ဘာသာပြန် ရှားပါးစာအုပ် စ/ဆုံး။", "https://www.youtube.com/@podcastbypyaesone"),
         ExternalMediaSource("Yarza Min Gaung — ရာဇမင်းခေါင်", "YouTube • Playlist", "ဂမ္ဘီရ၊ လျှို့ဝှက်ဆန်းကြယ်နှင့် ဝတ္ထုရှည် စ/ဆုံး Playlist။", "https://www.youtube.com/playlist?list=PLZ8LAZbIQFWc6CBV1oF023wtqkP5k5LA4"),
         ExternalMediaSource("MYANMAR AUDIO BOOK — Alfred Joseph", "YouTube • Audiobook", "မြန်မာဝတ္ထု အသံစာအုပ်များ။", "https://www.youtube.com/@alfredjoseph9389"),
@@ -37,6 +37,21 @@ object ExternalMediaCatalog {
         ExternalMediaSource("Podcasts By TK — Burmese Podcasts", "YouTube • Playlist", "ကိုယ်ရည်ကိုယ်သွေး မြှင့်တင်ရေးနှင့် အတွေးအမြင်။", "https://www.youtube.com/playlist?list=PLUGK0AIKrLN7-FjYi6b7Qrt1gI5fY2IF6"),
         ExternalMediaSource("Mizzima Daily News Podcast", "YouTube • Playlist", "နေ့စဉ် သတင်းနှင့် ရေဒီယိုအစီအစဉ်။", "https://www.youtube.com/playlist?list=PL1FfogmNIjcQ1NRSMN_FW7WSKz-ssPTpM"),
         ExternalMediaSource("Build Myanmar — Media", "YouTube • Podcast", "လူငယ်၊ စီးပွားရေးနှင့် နည်းပညာ ဆွေးနွေးခန်းများ။", "https://www.youtube.com/@BuildMyanmarMedia"),
+
+
+        // Book summaries and self-improvement
+        ExternalMediaSource("Myanmar Book Summaries", "YouTube • Book Summary", "မြန်မာဘာသာ စာအုပ်အနှစ်ချုပ်နှင့် တက်ကျမ်းများ။", "https://www.youtube.com/channel/UC1cifX_HTWaBQcbDIUdYeig"),
+        ExternalMediaSource("Myanmar Book Summary", "YouTube • Book Summary", "စာအုပ်အနှစ်ချုပ်နှင့် ကိုယ်ရည်ကိုယ်သွေး တိုးတက်ရေး။", "https://www.youtube.com/@MyanmarBookSummary"),
+        ExternalMediaSource("Burma Podcast", "YouTube • Podcast", "မြန်မာ Podcast နှင့် စကားဝိုင်းများ။", "https://www.youtube.com/@BurmaPodcast"),
+        ExternalMediaSource("Myanmar Ghost Ent | Audiobook", "YouTube • Horror", "သရဲ၊ ဂမ္ဘီရနှင့် သည်းထိတ်ရင်ဖို အသံဇာတ်လမ်းများ။", "https://www.youtube.com/channel/UC5D4Ti7GBs_sOHIsDwW7QMQ"),
+        ExternalMediaSource("Horror Story Myanmar", "YouTube • Horror", "မြန်မာ Horror Story နှင့် ဂမ္ဘီရဇာတ်လမ်းများ။", "https://www.youtube.com/channel/UCZva9H7eQYyTNq4yD0S3nIw"),
+        ExternalMediaSource("History of Myanmar", "YouTube • History", "မြန်မာ့သမိုင်းနှင့် ရာဇဝင်အကြောင်းအရာများ။", "https://www.youtube.com/channel/UCHIITNJSxi1S0WJmClRG3Hw"),
+        ExternalMediaSource("Myanmar history", "YouTube • History", "မြန်မာ့သမိုင်း၊ ယဉ်ကျေးမှုနှင့် အမွေအနှစ်များ။", "https://www.youtube.com/channel/UCkcaRAxq7KNQaD2ilBPBUlw"),
+        ExternalMediaSource("History Myanmar", "YouTube • History", "မြန်မာ့သမိုင်းဆိုင်ရာ တင်ဆက်မှုများ။", "https://www.youtube.com/channel/UC4Jw5K6dsHqQ1EcsQxKYa1w"),
+        ExternalMediaSource("Myanmar Dhamma", "YouTube • Dhamma", "မြန်မာတရားတော်နှင့် ဓမ္မပညာများ။", "https://www.youtube.com/@myanmardhammatalk"),
+        ExternalMediaSource("Myanmar Dhamma Talk", "YouTube • Dhamma", "တရားတော်များနှင့် ဓမ္မဆွေးနွေးချက်များ။", "https://www.youtube.com/channel/UCCnYQ9R7QU928Asn1zDay0Q"),
+        ExternalMediaSource("Dhamma Talk Myanmar", "YouTube • Dhamma", "မြန်မာဘာသာ တရားတော်အသံများ။", "https://www.youtube.com/channel/UCBrsFu_hyvoI5nV9DNdnfXw"),
+        ExternalMediaSource("All For One Dhamma Channel", "YouTube • Dhamma Playlist", "ဓမ္မအသံစာအုပ် Playlist များ။", "https://www.youtube.com/playlist?list=PL8dw7BsuspSBJmIO3lROj3CIOK0y_YLG8"),
 
         // Existing podcast / audiobook sources retained after the prioritized YouTube list
         ExternalMediaSource("K Sharing Audiobook", "Podcast • 294 episodes", "မြန်မာအသံစာအုပ်များ။ Spotify/Apple Podcasts မှ နားဆင်ရန်။", "https://open.spotify.com/show/7KiySJJXiT8kdqDL2pl9RQ"),
@@ -59,6 +74,31 @@ object ExternalMediaCatalog {
         ExternalMediaSource("Pu Sue Official Music", "အဆိုတော်", "ပူစူး၏ တရားဝင်သီချင်းနှင့် Music Video", "https://pusue.art/"),
         ExternalMediaSource("Pyone Play", "မြန်မာရုပ်သံ", "မြန်မာဇာတ်လမ်း၊ MRTV-4 နှင့် Channel 7 အစီအစဉ်များ", "https://www.pyoneplay.com/"),
         ExternalMediaSource("Mahar", "မြန်မာရုပ်ရှင်", "မြန်မာရုပ်ရှင်နှင့် ဇာတ်လမ်းများ", "https://www.mahar.app/"),
+
+
+        // User-provided Myanmar music channels and playlists
+        ExternalMediaSource("Legacy Music Official", "Myanmar Music • Official Channel", "မြန်မာသံစဉ်၊ စတီရီယိုနှင့် တရားဝင်သီချင်းများ။", "https://www.youtube.com/c/LegacyMusicofficialchannel"),
+        ExternalMediaSource("Myanmar Music Official", "Myanmar Music • YouTube", "မြန်မာသီချင်းနှင့် Music Video များ။", "https://www.youtube.com/@MyanmarMusicOfficial"),
+        ExternalMediaSource("Myanmar Music Channel", "Myanmar Music • YouTube", "မြန်မာသီချင်းများ။", "https://www.youtube.com/channel/UCKpjCmKyCFKCFhJrphur2tw"),
+        ExternalMediaSource("Myanmar Music Channel (Retro & Hits)", "Myanmar Music • Retro", "တေးဟောင်း၊ Retro နှင့် Hit သီချင်းများ။", "https://www.youtube.com/channel/UCE7IfeLymNTCeZaD45CeW9Q"),
+        ExternalMediaSource("Myanmar Top Songs — Legacy Music", "Myanmar Music • Playlist", "Legacy Music ၏ မြန်မာ Top Songs Playlist။", "https://www.youtube.com/playlist?list=PL_H6XQyIBBCedhAgmPrOjXDxnMbcAFWyE"),
+        ExternalMediaSource("Myanmar TOP 100 Songs Burmese Music", "Myanmar Music • Playlist", "မြန်မာသီချင်း Top 100 Playlist။", "https://www.youtube.com/playlist?list=PLMmVJHHEJ4298EDaXXqLNjDrahWtmbrQV"),
+        ExternalMediaSource("Myanmar Songs မြန်မာ သီချင်းများ", "Myanmar Music • Playlist", "မြန်မာသီချင်းစုံ Playlist။", "https://www.youtube.com/playlist?list=PLoL8MLxBfNUHpvtNYwBzw-JzEi-UERczq"),
+
+        // User-provided Myanmar movie recap channels and playlists
+        ExternalMediaSource("TV Myanmar Recap Channel", "Movie Recap • YouTube", "နိုင်ငံတကာရုပ်ရှင်ဇာတ်လမ်းများကို မြန်မာဘာသာဖြင့် အကျဉ်းချုပ်တင်ဆက်မှု။", "https://www.youtube.com/@TVMyanmarRecap"),
+        ExternalMediaSource("Recap Myanmar", "Movie Recap • YouTube", "ရုပ်ရှင်ဇာတ်လမ်းအကျဉ်းချုပ်များ။", "https://www.youtube.com/@RecapMyanmar-1"),
+        ExternalMediaSource("Movies Recap Myanmar", "Movie Recap • Playlist", "မြန်မာဘာသာ ရုပ်ရှင် Recap Playlist။", "https://www.youtube.com/playlist?list=PLsZiSmLJihOUY5UJQ5WWcAM1ozVa3urHY"),
+        ExternalMediaSource("Movie Recap Myanmar — Nightwatch", "Movie Recap • Playlist", "Nightwatch Movie Recap Playlist။", "https://www.youtube.com/playlist?list=PLVhLxfiEpAUHjH8LhhUPfuRj80m4dSYml"),
+
+        // User-provided Myanmar technology, business, food and health channels
+        ExternalMediaSource("MyTech Myanmar", "Tech • YouTube", "ဖုန်း၊ နည်းပညာနှင့် ကားသတင်းများ။", "https://www.youtube.com/@MyTechMyanmar"),
+        ExternalMediaSource("TTECH MYANMAR", "Tech • YouTube", "နည်းပညာနှင့် စမတ်ဖုန်း အသုံးပြုနည်းများ။", "https://www.youtube.com/@ttechmyanmarofficial"),
+        ExternalMediaSource("Pro Tech Myanmar", "Tech • YouTube", "နည်းပညာနှင့် ဆော့ဖ်ဝဲလ်လမ်းညွှန်များ။", "https://www.youtube.com/channel/UCxKKznppjVttKu9TfNYTRlw"),
+        ExternalMediaSource("MTC — Myanmar Technical Channel", "Tech • YouTube", "နည်းပညာနှင့် Technical သင်ခန်းစာများ။", "https://www.youtube.com/@MyanmarTechnicalChannel"),
+        ExternalMediaSource("Myanmar Tech Academy", "Tech • IT Learning", "Cloud နှင့် IT သင်ခန်းစာများ။", "https://www.youtube.com/@myanmartechacademy"),
+        ExternalMediaSource("MyFood Myanmar", "Lifestyle • Food", "အစားအသောက်နှင့် ချက်ပြုတ်နည်းများ။", "https://www.youtube.com/@MyFoodMyanmar"),
+        ExternalMediaSource("MyHealth Myanmar", "Lifestyle • Health Education", "ကျန်းမာရေးဆိုင်ရာ ပညာပေးဗဟုသုတများ။", "https://www.youtube.com/@MyHealthMyanmar"),
 
         // Burmese music discovery on platforms
         ExternalMediaSource("YouTube မြန်မာသီချင်း", "သီချင်းရှာဖွေရန်", "မြန်မာသီချင်းနှင့် တေးသီချင်းအသစ်များ", "https://www.youtube.com/results?search_query=မြန်မာသီချင်း"),
