@@ -25,7 +25,6 @@ Add these two secrets:
 - FIREBASE_SERVICE_ACCOUNT_JSON — paste the entire service-account JSON contents as the secret value.
 
 Optional Actions variables:
-- GEMINI_MODEL (default `gemini-3.5-flash-lite`)
 - FIRESTORE_COLLECTION (default media_catalog)
 - MAX_RESULTS_PER_QUERY (default 8)
 - MAX_PAGES_PER_RUN (default 35)
