@@ -7,72 +7,60 @@ data class ExternalMediaSource(
     val url: String
 )
 
-/** External platform links only. These are not direct media files. */
+/**
+ * Myanmar-only discovery directory.
+ * Links open official Myanmar services or searches restricted to Burmese content.
+ * External links are not represented as direct MP3/MP4 downloads.
+ */
 object ExternalMediaCatalog {
     val items = listOf(
-        ExternalMediaSource("YouTube", "Social / Video", "ဗီဒီယို၊ Channel၊ Playlist", "https://www.youtube.com/"),
-        ExternalMediaSource("YouTube Shorts", "Social / Video", "Short video များ", "https://www.youtube.com/shorts/"),
-        ExternalMediaSource("TikTok", "Social / Video", "Short video နှင့် Creator များ", "https://www.tiktok.com/"),
-        ExternalMediaSource("Facebook", "Social", "Page၊ Group၊ Watch", "https://www.facebook.com/"),
-        ExternalMediaSource("Instagram", "Social", "Reels၊ Photos၊ Creator များ", "https://www.instagram.com/"),
-        ExternalMediaSource("Threads", "Social", "စာတိုနှင့် လူမှုကွန်ရက်", "https://www.threads.net/"),
-        ExternalMediaSource("X", "Social", "Posts၊ Video၊ News", "https://x.com/"),
-        ExternalMediaSource("Pinterest", "Social / Creative", "ပုံနှင့် Idea များ", "https://www.pinterest.com/"),
-        ExternalMediaSource("Snapchat", "Social", "Short video နှင့် Stories", "https://www.snapchat.com/"),
-        ExternalMediaSource("Reddit", "Community", "Community နှင့် Discussion", "https://www.reddit.com/"),
-        ExternalMediaSource("Telegram", "Social / Community", "Channel နှင့် Community", "https://telegram.org/"),
-        ExternalMediaSource("Discord", "Social / Community", "Community နှင့် Live chat", "https://discord.com/"),
-        ExternalMediaSource("LinkedIn", "Social / Learning", "Professional video နှင့် Learning", "https://www.linkedin.com/"),
-        ExternalMediaSource("Twitch", "Live / Video", "Live stream နှင့် Gaming", "https://www.twitch.tv/"),
-        ExternalMediaSource("Kick", "Live / Video", "Live streaming", "https://kick.com/"),
-        ExternalMediaSource("Vimeo", "Video", "Creative နှင့် Documentary", "https://vimeo.com/"),
-        ExternalMediaSource("Dailymotion", "Video", "ဗီဒီယိုနှင့် News", "https://www.dailymotion.com/"),
-        ExternalMediaSource("Bilibili", "Video / Anime", "Anime၊ Animation၊ Creator video", "https://www.bilibili.com/"),
-        ExternalMediaSource("Rumble", "Video", "Creator video platform", "https://rumble.com/"),
-        ExternalMediaSource("Netflix", "Streaming", "ရုပ်ရှင်နှင့် ဇာတ်လမ်းတွဲ", "https://www.netflix.com/"),
-        ExternalMediaSource("Prime Video", "Streaming", "ရုပ်ရှင်နှင့် ဇာတ်လမ်းတွဲ", "https://www.primevideo.com/"),
-        ExternalMediaSource("Disney+", "Streaming", "ရုပ်ရှင်နှင့် Animation", "https://www.disneyplus.com/"),
-        ExternalMediaSource("Apple TV", "Streaming", "ရုပ်ရှင်နှင့် ဇာတ်လမ်းတွဲ", "https://tv.apple.com/"),
-        ExternalMediaSource("Spotify", "Audio / Podcast", "သီချင်းနှင့် Podcast", "https://open.spotify.com/"),
-        ExternalMediaSource("YouTube Music", "Audio", "သီချင်းနှင့် Music video", "https://music.youtube.com/"),
-        ExternalMediaSource("Apple Podcasts", "Audio / Podcast", "Podcast နှင့် Episode", "https://podcasts.apple.com/"),
-        ExternalMediaSource("SoundCloud", "Audio", "သီချင်း၊ Remix၊ Podcast", "https://soundcloud.com/"),
-        ExternalMediaSource("Mixcloud", "Audio", "DJ Mix နှင့် Radio show", "https://www.mixcloud.com/"),
-        ExternalMediaSource("Bandcamp", "Audio", "Independent music", "https://bandcamp.com/"),
-        ExternalMediaSource("Deezer", "Audio", "Music streaming", "https://www.deezer.com/"),
-        ExternalMediaSource("Internet Archive", "Library", "စာအုပ်၊ အသံ၊ ဗီဒီယို စုစည်းမှု", "https://archive.org/"),
-        ExternalMediaSource("Wikimedia Commons", "Library", "လိုင်စင်ဖော်ပြထားသော Media", "https://commons.wikimedia.org/"),
-        ExternalMediaSource("Project Gutenberg", "E-Book", "Public domain စာအုပ်များ", "https://www.gutenberg.org/"),
-        ExternalMediaSource("Open Library", "E-Book", "စာအုပ် Catalog", "https://openlibrary.org/"),
-        ExternalMediaSource("TED", "Learning / Video", "ဟောပြောချက်နှင့် ပညာရေးဗီဒီယို", "https://www.ted.com/"),
-        ExternalMediaSource("Khan Academy", "Learning", "အခမဲ့ ပညာရေးသင်ခန်းစာ", "https://www.khanacademy.org/"),
-        ExternalMediaSource("Coursera", "Learning", "Online course များ", "https://www.coursera.org/"),
-        ExternalMediaSource("edX", "Learning", "တက္ကသိုလ်အဆင့် သင်ခန်းစာ", "https://www.edx.org/"),
-        ExternalMediaSource("Udemy", "Learning", "Online course များ", "https://www.udemy.com/"),
-        ExternalMediaSource("Duolingo", "Learning", "ဘာသာစကားလေ့လာရန်", "https://www.duolingo.com/"),
-        ExternalMediaSource("freeCodeCamp", "Learning / Tech", "Programming သင်ခန်းစာ", "https://www.freecodecamp.org/"),
-        ExternalMediaSource("Wikipedia", "Knowledge", "အထွေထွေဗဟုသုတ", "https://www.wikipedia.org/"),
-        ExternalMediaSource("Google Arts & Culture", "Knowledge / Art", "အနုပညာနှင့် ယဉ်ကျေးမှု", "https://artsandculture.google.com/"),
-        ExternalMediaSource("Runway", "AI Video", "AI Video နှင့် Animation ဖန်တီးရန်", "https://runwayml.com/"),
-        ExternalMediaSource("Pika", "AI Video", "AI Video ဖန်တီးရန်", "https://pika.art/"),
-        ExternalMediaSource("Luma AI", "AI Video", "AI Video နှင့် Visual ဖန်တီးရန်", "https://lumalabs.ai/"),
-        ExternalMediaSource("Kling AI", "AI Video", "AI Video နှင့် Animation", "https://klingai.com/"),
-        ExternalMediaSource("Adobe Firefly", "AI Creative", "AI ပုံနှင့် Video ဖန်တီးရန်", "https://firefly.adobe.com/"),
-        ExternalMediaSource("Canva", "AI Creative", "AI Design၊ Video၊ Animation", "https://www.canva.com/"),
-        ExternalMediaSource("CapCut", "AI Creative", "Video edit နှင့် AI tools", "https://www.capcut.com/"),
-        ExternalMediaSource("Animaker", "AI Animation", "Cartoon နှင့် Explainer Animation", "https://www.animaker.com/"),
-        ExternalMediaSource("Vyond", "Animation", "Animated explainer ဖန်တီးရန်", "https://www.vyond.com/"),
-        ExternalMediaSource("Blender", "Animation", "3D Animation ဖန်တီးရန်", "https://www.blender.org/"),
-        ExternalMediaSource("Crunchyroll", "Anime", "Anime streaming", "https://www.crunchyroll.com/"),
-        ExternalMediaSource("MyAnimeList", "Anime", "Anime စာရင်းနှင့် Review", "https://myanimelist.net/"),
-        ExternalMediaSource("IMDb", "Movie / Recap", "ရုပ်ရှင်အချက်အလက်နှင့် Review", "https://www.imdb.com/"),
-        ExternalMediaSource("Rotten Tomatoes", "Movie / Review", "ရုပ်ရှင် Review နှင့် Rating", "https://www.rottentomatoes.com/"),
-        ExternalMediaSource("Letterboxd", "Movie / Review", "ရုပ်ရှင်စာရင်းနှင့် Review", "https://letterboxd.com/"),
-        ExternalMediaSource("Movie Recap Search", "Recap", "Movie recap Channel များ ရှာရန်", "https://www.youtube.com/results?search_query=movie+recap"),
-        ExternalMediaSource("Anime Recap Search", "Recap / Anime", "Anime recap Channel များ ရှာရန်", "https://www.youtube.com/results?search_query=anime+recap"),
-        ExternalMediaSource("AI Cartoon Search", "AI Animation", "AI cartoon နှင့် animation ရှာရန်", "https://www.youtube.com/results?search_query=AI+cartoon+animation"),
-        ExternalMediaSource("Burmese Documentary Search", "Learning / Documentary", "မြန်မာ Documentary များ ရှာရန်", "https://www.youtube.com/results?search_query=Myanmar+documentary"),
-        ExternalMediaSource("Burmese Audiobook Search", "Audiobook", "မြန်မာ Audiobook Channel များ ရှာရန်", "https://www.youtube.com/results?search_query=Myanmar+audiobook"),
-        ExternalMediaSource("Burmese Podcast Search", "Podcast", "မြန်မာ Podcast များ ရှာရန်", "https://www.youtube.com/results?search_query=Burmese+podcast")
+        // Myanmar music services and rights-holder / label sources
+        ExternalMediaSource("Flow Myanmar Music", "မြန်မာသီချင်း", "မြန်မာသီချင်း၊ အယ်လ်ဘမ်၊ Music Video၊ Podcast", "https://flow.com.mm/"),
+        ExternalMediaSource("Mahar Music", "မြန်မာသီချင်း", "မြန်မာသီချင်း၊ Lyrics၊ Music Video၊ Podcast", "https://play.google.com/store/apps/details?id=app.mahar.music"),
+        ExternalMediaSource("Table Music", "မြန်မာသီချင်း", "မြန်မာအယ်လ်ဘမ်များ၊ အနုပညာရှင်များကို တိုက်ရိုက်အားပေးရန်", "https://www.tablemusicmm.com/"),
+        ExternalMediaSource("Melo Music", "မြန်မာသီချင်း", "မြန်မာသီချင်း၊ အယ်လ်ဘမ်၊ Playlist", "https://apps.apple.com/mm/app/melo-music/id1478494134"),
+        ExternalMediaSource("Mizi Myanmar", "မြန်မာသီချင်း", "မြန်မာနိုင်ငံအတွင်း အသုံးပြုနိုင်သော Music App", "https://play.google.com/store/apps/details?id=tv.live.app95music"),
+        ExternalMediaSource("Tay Than Thar", "မြန်မာသီချင်း", "မြန်မာသီချင်း Streaming ဝန်ဆောင်မှု", "https://atom.com.mm/en/personal/music-and-video"),
+        ExternalMediaSource("Legacy Music Myanmar", "တေးထုတ်လုပ်ရေး", "မြန်မာအဆိုတော်၊ တေးထုတ်လုပ်ရေးနှင့် တရားဝင်ဖြန့်ချိမှု", "https://legacy.com.mm/"),
+        ExternalMediaSource("Vacuum Records Myanmar", "Indie Music", "မြန်မာ Indie တေးဂီတနှင့် အနုပညာရှင်များ", "https://vacuumrecords.com/"),
+        ExternalMediaSource("Pu Sue Official Music", "အဆိုတော်", "ပူစူး၏ တရားဝင်သီချင်းနှင့် Music Video", "https://pusue.art/"),
+        ExternalMediaSource("Pyone Play", "မြန်မာရုပ်သံ", "မြန်မာဇာတ်လမ်း၊ MRTV-4 နှင့် Channel 7 အစီအစဉ်များ", "https://www.pyoneplay.com/"),
+        ExternalMediaSource("Mahar", "မြန်မာရုပ်ရှင်", "မြန်မာရုပ်ရှင်နှင့် ဇာတ်လမ်းများ", "https://www.mahar.app/"),
+
+        // Burmese music discovery on platforms
+        ExternalMediaSource("YouTube မြန်မာသီချင်း", "သီချင်းရှာဖွေရန်", "မြန်မာသီချင်းနှင့် တေးသီချင်းအသစ်များ", "https://www.youtube.com/results?search_query=မြန်မာသီချင်း"),
+        ExternalMediaSource("YouTube မြန်မာတေးဟောင်း", "သီချင်းဟောင်း", "မြန်မာတေးဟောင်းနှင့် ဂန္ထဝင်သီချင်းများ", "https://www.youtube.com/results?search_query=မြန်မာတေးဟောင်း"),
+        ExternalMediaSource("YouTube မြန်မာတေးစီးရီး", "အယ်လ်ဘမ်", "မြန်မာတေးစီးရီးနှင့် Album များ", "https://www.youtube.com/results?search_query=မြန်မာတေးစီးရီး"),
+        ExternalMediaSource("YouTube မြန်မာ Music Video", "Music Video", "တရားဝင် မြန်မာ Music Video များ", "https://www.youtube.com/results?search_query=Myanmar+official+music+video"),
+        ExternalMediaSource("YouTube မြန်မာ Live Show", "ဖျော်ဖြေပွဲ", "မြန်မာအဆိုတော် Live Show နှင့် ဖျော်ဖြေပွဲ", "https://www.youtube.com/results?search_query=မြန်မာအဆိုတော်+live+show"),
+        ExternalMediaSource("TikTok မြန်မာသီချင်း", "Short Music", "မြန်မာသီချင်းနှင့် သီချင်းတိုများ", "https://www.tiktok.com/tag/myanmarmusic"),
+        ExternalMediaSource("Facebook မြန်မာသီချင်း", "Social Music", "မြန်မာအဆိုတော်နှင့် တေးဂီတ Page များ", "https://www.facebook.com/search/top?q=မြန်မာသီချင်း"),
+        ExternalMediaSource("SoundCloud မြန်မာသီချင်း", "Independent Music", "မြန်မာအနုပညာရှင်များ၏ တေးဂီတ", "https://soundcloud.com/search?q=myanmar%20music"),
+        ExternalMediaSource("Spotify မြန်မာသီချင်း", "Music Streaming", "မြန်မာသီချင်းနှင့် Playlist များ", "https://open.spotify.com/search/myanmar%20music"),
+        ExternalMediaSource("Apple Music မြန်မာ", "Music Streaming", "မြန်မာသီချင်းနှင့် အနုပညာရှင်များ", "https://music.apple.com/mm/search?term=myanmar%20music"),
+
+        // Myanmar entertainment, stories, recaps and animation
+        ExternalMediaSource("YouTube မြန်မာဇာတ်လမ်း", "ဇာတ်လမ်း", "မြန်မာဇာတ်လမ်းနှင့် ဇာတ်လမ်းတွဲများ", "https://www.youtube.com/results?search_query=မြန်မာဇာတ်လမ်း"),
+        ExternalMediaSource("YouTube မြန်မာဟာသ", "ဟာသ", "မြန်မာဟာသနှင့် ဖျော်ဖြေရေးအစီအစဉ်များ", "https://www.youtube.com/results?search_query=မြန်မာဟာသ"),
+        ExternalMediaSource("YouTube မြန်မာရုပ်ရှင်အကျဉ်း", "Recap", "မြန်မာရုပ်ရှင် အကျဉ်းချုပ်နှင့် သုံးသပ်ချက်", "https://www.youtube.com/results?search_query=မြန်မာရုပ်ရှင်+အကျဉ်းချုပ်"),
+        ExternalMediaSource("YouTube မြန်မာဇာတ်လမ်းပြန်လည်သုံးသပ်ချက်", "Review", "မြန်မာဘာသာဖြင့် ရုပ်ရှင်နှင့် ဇာတ်လမ်း Review", "https://www.youtube.com/results?search_query=မြန်မာ+movie+review"),
+        ExternalMediaSource("YouTube မြန်မာကာတွန်း", "ကာတွန်း", "မြန်မာကာတွန်းနှင့် ကလေးပုံပြင်", "https://www.youtube.com/results?search_query=မြန်မာကာတွန်း"),
+        ExternalMediaSource("YouTube AI မြန်မာကာတွန်း", "AI Animation", "မြန်မာဘာသာ AI ကာတွန်းနှင့် Animation", "https://www.youtube.com/results?search_query=မြန်မာ+AI+ကာတွန်း"),
+        ExternalMediaSource("YouTube မြန်မာပုံပြင်", "ပုံပြင်", "မြန်မာပုံပြင်နှင့် အသံဇာတ်လမ်း", "https://www.youtube.com/results?search_query=မြန်မာပုံပြင်"),
+        ExternalMediaSource("YouTube မြန်မာအသံစာအုပ်", "Audiobook", "မြန်မာ Audiobook နှင့် စာဖတ်ပြအစီအစဉ်", "https://www.youtube.com/results?search_query=မြန်မာအသံစာအုပ်"),
+        ExternalMediaSource("YouTube မြန်မာ Podcast", "Podcast", "မြန်မာ Podcast နှင့် ဆွေးနွေးခန်းများ", "https://www.youtube.com/results?search_query=မြန်မာ+podcast"),
+        ExternalMediaSource("YouTube မြန်မာ Documentary", "မှတ်တမ်းရုပ်ရှင်", "မြန်မာဘာသာ Documentary နှင့် သမိုင်း", "https://www.youtube.com/results?search_query=မြန်မာ+documentary"),
+        ExternalMediaSource("YouTube မြန်မာသတင်း", "သတင်း", "မြန်မာဘာသာ သတင်းနှင့် ရှင်းလင်းချက်", "https://www.youtube.com/results?search_query=မြန်မာသတင်း"),
+
+        // Myanmar education and knowledge
+        ExternalMediaSource("YouTube မြန်မာပညာရေး", "ပညာရေး", "မြန်မာဘာသာ သင်ခန်းစာနှင့် ပညာရေး", "https://www.youtube.com/results?search_query=မြန်မာပညာရေး"),
+        ExternalMediaSource("YouTube မြန်မာနည်းပညာ", "နည်းပညာ", "မြန်မာဘာသာ နည်းပညာနှင့် ဖုန်းသင်ခန်းစာ", "https://www.youtube.com/results?search_query=မြန်မာနည်းပညာ"),
+        ExternalMediaSource("YouTube မြန်မာသိပ္ပံ", "သိပ္ပံ", "မြန်မာဘာသာ သိပ္ပံနှင့် ဗဟုသုတ", "https://www.youtube.com/results?search_query=မြန်မာသိပ္ပံဗဟုသုတ"),
+        ExternalMediaSource("YouTube မြန်မာဘာသာစကား", "ဘာသာစကား", "မြန်မာဘာသာဖြင့် ဘာသာစကားသင်ခန်းစာ", "https://www.youtube.com/results?search_query=မြန်မာဘာသာစကားသင်ခန်းစာ"),
+
+        // Myanmar Dhamma and spiritual content
+        ExternalMediaSource("YouTube မြန်မာတရားတော်", "တရားတော်", "မြန်မာဆရာတော်များ၏ တရားတော်", "https://www.youtube.com/results?search_query=မြန်မာတရားတော်"),
+        ExternalMediaSource("YouTube မြန်မာတရားထိုင်", "တရားထိုင်", "မြန်မာဘာသာ တရားထိုင်လမ်းညွှန်", "https://www.youtube.com/results?search_query=တရားထိုင်+မြန်မာ"),
+        ExternalMediaSource("YouTube ပါဠိနှင့် ဓမ္မ", "ဓမ္မပညာ", "မြန်မာဘာသာ ပါဠိနှင့် ဓမ္မသင်ခန်းစာ", "https://www.youtube.com/results?search_query=ပါဠိ+ဓမ္မ+မြန်မာ")
     )
 }
