@@ -141,7 +141,7 @@ def search_pages():
     # Pin individual DDGS backends: the default "auto" aggregator also contacts
     # optional engines (including Wikipedia) that may fail DNS/rate limits and
     # abort an otherwise useful search response.
-    backends=[x.strip() for x in os.getenv("SEARCH_BACKENDS","bing,yahoo").split(",") if x.strip()]
+    backends=[x.strip() for x in os.getenv("SEARCH_BACKENDS","yahoo").split(",") if x.strip()]
     for i,q in enumerate(QUERIES):
         query_hits=0
         for backend in backends:
