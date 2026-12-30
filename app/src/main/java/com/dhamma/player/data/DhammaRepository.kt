@@ -54,9 +54,7 @@ class DhammaRepository(context: Context) {
             val path = runCatching { URI(url).path.orEmpty() }.getOrDefault("")
             val mime = node.attr("type").lowercase(Locale.ROOT)
             val isAudio = path.lowercase(Locale.ROOT).endsWith(".mp3") ||
-                path.lowercase(Locale.ROOT).endsWith(".m4a") ||
-                path.lowercase(Locale.ROOT).endsWith(".ogg") ||
-                mime.startsWith("audio/")
+                (mime.startsWith("audio/") && path.lowercase(Locale.ROOT).endsWith(".mp3"))
             if (url.startsWith("https://") && isAudio) {
                 val title = node.text().replace(Regex("\\s+"), " ").trim()
                     .ifBlank { path.substringAfterLast('/').substringBeforeLast('.').replace('-', ' ') }

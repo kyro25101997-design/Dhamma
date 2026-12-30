@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
         val refreshConstraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val refreshRequest = PeriodicWorkRequestBuilder<LibraryRefreshWorker>(12, TimeUnit.HOURS)
+        val refreshRequest = PeriodicWorkRequestBuilder<LibraryRefreshWorker>(6, TimeUnit.HOURS)
             .setConstraints(refreshConstraints)
             .build()
         WorkManager.getInstance(applicationContext).enqueueUniquePeriodicWork(

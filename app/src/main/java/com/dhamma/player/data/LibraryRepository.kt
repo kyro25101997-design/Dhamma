@@ -69,7 +69,7 @@ class LibraryRepository(context: Context) {
             if (item.mediaUrl.startsWith("https://")) collected.putIfAbsent(item.mediaUrl, item)
         }
 
-        addAll(scrapeDhammaDirectory("https://dhammadownload.com/AudioInMyanmar.htm", LibrarySection.DHAMMA))
+        addAll(scrapeDhammaDirectory("https://dhammadownload.com/AudioInMyanmar.htm", LibrarySection.DHAMMA_AUDIO))
         addAll(scrapeDhammaDirectory("https://dhammadownload.com/VideoInMyanmar.htm", LibrarySection.DHAMMA_VIDEO))
         addAll(scrapeDhammaDirectory("https://dhammadownload.com/eBook-Myanmar.htm", LibrarySection.EBOOK))
         addAll(scrapeWinMettaBooks())
