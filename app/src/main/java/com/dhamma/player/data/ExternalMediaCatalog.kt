@@ -13,6 +13,15 @@ data class ExternalMediaSource(
  * External links are not represented as direct MP3/MP4 downloads.
  */
 object ExternalMediaCatalog {
+    val audiobookItems = listOf(
+        ExternalMediaSource("K Sharing Audiobook", "Podcast • 294 episodes", "မြန်မာအသံစာအုပ်များ။ Spotify/Apple Podcasts မှ နားဆင်ရန်။", "https://open.spotify.com/show/7KiySJJXiT8kdqDL2pl9RQ"),
+        ExternalMediaSource("K Sharing Audiobook — Telegram", "Telegram Channel", "Audiobook channel နှင့် တင်ထားသော အကြောင်းအရာများ။", "https://t.me/ksharingaudiobookofficial"),
+        ExternalMediaSource("စာဖတ်ပြမယ် — Win Ei", "Audiobook Podcast", "Win Ei ဖတ်ပြသော မြန်မာအသံစာအုပ်များ။", "https://podcasts.apple.com/mm/podcast/%E1%80%85-%E1%80%96%E1%80%90-%E1%80%95-%E1%80%99%E1%80%9A-myanmar-audiobook/id1574862502"),
+        ExternalMediaSource("စာဖတ်ပြမယ် — YouTube", "YouTube Channel", "Win Ei ၏ Audiobook channel။", "https://youtube.com/channel/UCpKwVXFL1Ixu2gl9Icvt8A"),
+        ExternalMediaSource("LinYoungChe — Myanmar Audiobooks", "YouTube Channel", "မြန်မာဝတ္ထု၊ ပုံပြင်နှင့် ဂန္ထဝင်စာပေ အသံစာအုပ်များ။", "https://www.youtube.com/@LinYoungChe"),
+        ExternalMediaSource("Mushi — Myanmar Audio Books", "YouTube Channel", "မြန်မာအသံစာအုပ် channel။ မူပိုင်ခွင့်အခြေအနေကို စာအုပ်တစ်အုပ်ချင်းစီ စစ်ဆေးရန်။", "https://www.youtube.com/@MushiChannel")
+    )
+
     val items = listOf(
         // Myanmar music services and rights-holder / label sources
         ExternalMediaSource("Flow Myanmar Music", "မြန်မာသီချင်း", "မြန်မာသီချင်း၊ အယ်လ်ဘမ်၊ Music Video၊ Podcast", "https://flow.com.mm/"),
