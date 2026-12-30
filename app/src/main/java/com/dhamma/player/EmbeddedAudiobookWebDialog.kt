@@ -126,9 +126,9 @@ internal fun EmbeddedAudiobookWebDialog(
                                         .replace("; wv", "")
                                         .replace("Version/4.0 ", "")
                                 }
-                                CookieManager.getInstance().apply {
-                                    setAcceptCookie(true)
-                                    setAcceptThirdPartyCookies(this@apply, true)
+                                CookieManager.getInstance().also { cookieManager ->
+                                    cookieManager.setAcceptCookie(true)
+                                    cookieManager.setAcceptThirdPartyCookies(this, true)
                                 }
                                 webChromeClient = object : WebChromeClient() {
                                     override fun onProgressChanged(view: WebView, newProgress: Int) {
