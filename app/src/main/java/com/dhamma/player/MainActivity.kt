@@ -10,6 +10,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -39,6 +41,8 @@ import androidx.media3.common.C
 import androidx.media3.exoplayer.ExoPlayer
 import com.dhamma.player.data.DhammaRepository
 import com.dhamma.player.data.DhammaTrack
+import com.dhamma.player.data.DhammaCategory
+import com.dhamma.player.data.classifyDhammaTitle
 import com.dhamma.player.data.Sayadaw
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -117,6 +121,7 @@ private fun DhammaScreen(
 ) {
     var sayadaws by remember { mutableStateOf<List<Sayadaw>>(emptyList()) }
     var tracks by remember { mutableStateOf<List<DhammaTrack>>(emptyList()) }
+    var selectedCategory by remember { mutableStateOf(DhammaCategory.ALL) }
     var selected by remember { mutableStateOf<Sayadaw?>(null) }
     var currentTrack by remember { mutableStateOf<DhammaTrack?>(null) }
     var loading by remember { mutableStateOf(true) }
@@ -154,6 +159,7 @@ private fun DhammaScreen(
     fun openSayadaw(item: Sayadaw) {
         selected = item
         tracks = emptyList()
+        selectedCategory = DhammaCategory.ALL
         loading = true
         message = ""
     }
@@ -307,12 +313,42 @@ private fun DhammaScreen(
                         .onFailure { message = "အသံစာရင်း ရယူ၍မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ။" }
                     loading = false
                 }
+                val availableCategories = listOf(DhammaCategory.ALL) +
+                    tracks.map { classifyDhammaTitle(it.title) }.distinct().sortedBy { it.label }
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                        .padding(bottom = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    availableCategories.forEach { category ->
+                        FilterChip(
+                            selected = selectedCategory == category,
+                            onClick = { selectedCategory = category },
+                            label = { Text(category.label, fontSize = 12.sp) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Gold,
+                                selectedLabelColor = DeepMaroon,
+                                labelColor = WarmWhite
+                            )
+                        )
+                    }
+                }
+                Text(
+                    "ခေါင်းစဉ်အလိုက် အလိုအလျောက် အမျိုးအစားခွဲထားသည်",
+                    color = WarmWhite.copy(alpha = .55f),
+                    fontSize = 11.sp,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                val categorizedTracks = tracks.filter {
+                    selectedCategory == DhammaCategory.ALL ||
+                        classifyDhammaTitle(it.title) == selectedCategory
+                }
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     contentPadding = PaddingValues(bottom = 8.dp)
                 ) {
-                    items(tracks, key = { it.audioUrl }) { track ->
+                    items(categorizedTracks, key = { it.audioUrl }) { track ->
                         Surface(color = Maroon, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
