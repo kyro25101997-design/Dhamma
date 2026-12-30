@@ -146,8 +146,8 @@ def search_pages():
         query_hits=0
         for backend in backends:
             try:
-                with DDGS(timeout=15) as search:
-                    results=search.text(q,region="wt-wt",max_results=MAX_RESULTS,backend=backend) or []
+                search=DDGS(timeout=15)
+                results=search.text(q,region="wt-wt",max_results=MAX_RESULTS,backend=backend) or []
                 count=0
                 for item in results:
                     before=len(pages)
