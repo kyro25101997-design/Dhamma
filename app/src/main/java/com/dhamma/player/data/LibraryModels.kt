@@ -10,7 +10,8 @@ enum class LibrarySection(val label: String) {
     STORY("ပုံပြင်"),
     NOVEL("ဝတ္ထု"),
     HORROR("သရဲနှင့် ဂမ္ဘီရ"),
-    EBOOK("E-Book")
+    EBOOK("E-Book"),
+    MEDIA_HUB("မီဒီယာပေါင်းစုံ")
 }
 
 enum class MediaType(val label: String) {
