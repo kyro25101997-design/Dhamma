@@ -114,14 +114,14 @@ def extract_links(page_url,html):
 def search_pages():
     pages={}
     try:
-        with DDGS(timeout=15) as search:
-            for i,q in enumerate(QUERIES):
-                try:
-                    for item in search.text(q,region="wt-wt",max_results=MAX_RESULTS) or []:
-                        url=clean_url(item.get("href",""))
-                        if url and safe_url(url): pages.setdefault(url,item.get("title",""))
-                except Exception as exc: log.warning("Search failed (%s): %s",q,exc)
-                time.sleep(DELAY if i<6 else DELAY*1.5)
+        search = DDGS(timeout=15)
+        for i,q in enumerate(QUERIES):
+            try:
+                for item in search.text(q,region="wt-wt",max_results=MAX_RESULTS) or []:
+                    url=clean_url(item.get("href",""))
+                    if url and safe_url(url): pages.setdefault(url,item.get("title",""))
+            except Exception as exc: log.warning("Search failed (%s): %s",q,exc)
+            time.sleep(DELAY if i<6 else DELAY*1.5)
     except Exception as exc: log.error("DDGS unavailable: %s",exc)
     return list(pages.items())[:MAX_PAGES]
 
