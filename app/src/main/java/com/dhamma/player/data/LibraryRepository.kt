@@ -36,6 +36,7 @@ class LibraryRepository(context: Context) {
         FeedSource("Burmese Wave", "https://anchor.fm/s/cbb7b134/podcast/rss", section = LibrarySection.PODCAST),
         FeedSource("K Sharing Audiobook", appleId = "1578826397", section = LibrarySection.AUDIOBOOK),
         FeedSource("Read By Su", appleId = "1567334258", section = LibrarySection.AUDIOBOOK),
+        FeedSource("စာဖတ်ပြမယ် - Myanmar Audiobook", appleId = "1574862502", section = LibrarySection.AUDIOBOOK),
         FeedSource("Linyeik Taryar", "https://anchor.fm/s/65c29858/podcast/rss", section = LibrarySection.AUDIOBOOK),
         FeedSource("Burmese Podcast Nerd", "https://anchor.fm/s/354976d8/podcast/rss", section = LibrarySection.NOVEL),
         FeedSource("Brain Farts Myanmar Podcast", "https://anchor.fm/s/3d8e0a34/podcast/rss", section = LibrarySection.PODCAST),
