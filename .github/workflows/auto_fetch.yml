@@ -28,7 +28,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
           FIRESTORE_COLLECTION: ${{ vars.FIRESTORE_COLLECTION || 'media_catalog' }}
           MAX_RESULTS_PER_QUERY: ${{ vars.MAX_RESULTS_PER_QUERY || '8' }}
           MAX_PAGES_PER_RUN: ${{ vars.MAX_PAGES_PER_RUN || '35' }}
