@@ -8,7 +8,7 @@ A daily media discovery job that searches Burmese audio podcasts first, then aud
 1. Open https://aistudio.google.com/app/apikey
 2. Sign in and create an API key.
 3. Keep the key private. Do not commit it.
-4. The default model is gemini-2.5-flash. Model availability and free quota depend on Google's current policy, region and account.
+4. The default model is `gemini-3.5-flash-lite`, a current lightweight model suitable for classification and structured JSON output. Model availability and free quota depend on Google's current policy, region and account.
 
 ### 2. Firebase Firestore
 1. Open https://console.firebase.google.com/ and create a Firebase project.
@@ -25,7 +25,7 @@ Add these two secrets:
 - FIREBASE_SERVICE_ACCOUNT_JSON — paste the entire service-account JSON contents as the secret value.
 
 Optional Actions variables:
-- GEMINI_MODEL (default gemini-2.5-flash)
+- GEMINI_MODEL (default `gemini-3.5-flash-lite`)
 - FIRESTORE_COLLECTION (default media_catalog)
 - MAX_RESULTS_PER_QUERY (default 8)
 - MAX_PAGES_PER_RUN (default 35)
