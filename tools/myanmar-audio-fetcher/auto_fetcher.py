@@ -2,7 +2,7 @@
 """Podcast-first Myanmar media discovery; catalogs verified direct links only."""
 import hashlib, ipaddress, json, logging, os, re, socket, time
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse, urldefrag
+from urllib.parse import urljoin, urlparse, urldefrag, quote_plus
 import feedparser, requests, firebase_admin
 from bs4 import BeautifulSoup
 from ddgs import DDGS
@@ -111,18 +111,62 @@ def extract_links(page_url,html):
                     found.setdefault(url,{"url":url,"title":entry.get("title",page_title)[:300]})
     return list(found.values())
 
+def add_search_result(pages, href, title=""):
+    url=clean_url(href)
+    if url and safe_url(url):
+        pages.setdefault(url, title or "")
+
+def bing_rss_search(query):
+    """Use Bing's public RSS endpoint as a fallback independent of DDGS engines."""
+    endpoint="https://www.bing.com/search?format=rss&q="+quote_plus(query)
+    try:
+        response=HTTP.get(endpoint,timeout=(8,18),allow_redirects=False)
+        if response.is_redirect:
+            location=urljoin(endpoint,response.headers.get("Location",""))
+            response.close()
+            if not safe_url(location): return []
+            response=HTTP.get(location,timeout=(8,18),allow_redirects=False)
+        if response.status_code!=200: return []
+        parsed=feedparser.parse(response.content)
+        return [(entry.get("link",""),entry.get("title","")) for entry in parsed.entries]
+    except Exception as exc:
+        log.warning("Bing RSS fallback failed (%s): %s",query,exc)
+        return []
+    finally:
+        try: response.close()
+        except Exception: pass
+
 def search_pages():
     pages={}
-    try:
-        search = DDGS(timeout=15)
-        for i,q in enumerate(QUERIES):
+    # Pin individual DDGS backends: the default "auto" aggregator also contacts
+    # optional engines (including Wikipedia) that may fail DNS/rate limits and
+    # abort an otherwise useful search response.
+    backends=[x.strip() for x in os.getenv("SEARCH_BACKENDS","bing,yahoo").split(",") if x.strip()]
+    for i,q in enumerate(QUERIES):
+        query_hits=0
+        for backend in backends:
             try:
-                for item in search.text(q,region="wt-wt",max_results=MAX_RESULTS) or []:
-                    url=clean_url(item.get("href",""))
-                    if url and safe_url(url): pages.setdefault(url,item.get("title",""))
-            except Exception as exc: log.warning("Search failed (%s): %s",q,exc)
-            time.sleep(DELAY if i<6 else DELAY*1.5)
-    except Exception as exc: log.error("DDGS unavailable: %s",exc)
+                with DDGS(timeout=15) as search:
+                    results=search.text(q,region="wt-wt",max_results=MAX_RESULTS,backend=backend) or []
+                count=0
+                for item in results:
+                    before=len(pages)
+                    add_search_result(pages,item.get("href",""),item.get("title",""))
+                    if len(pages)>before: count+=1
+                query_hits+=count
+                log.info("Search backend=%s query=%r results=%d",backend,q,count)
+            except Exception as exc:
+                log.warning("Search backend=%s failed (%s): %s",backend,q,exc)
+            time.sleep(DELAY)
+        # Bing RSS provides a second route when both DDGS backends return no
+        # usable pages for a query. It uses the same public search index, no key.
+        if query_hits==0:
+            for href,title in bing_rss_search(q):
+                add_search_result(pages,href,title)
+            log.info("Bing RSS fallback query=%r total_unique_pages=%d",q,len(pages))
+        if len(pages)>=MAX_PAGES: break
+        time.sleep(DELAY)
+    log.info("Search complete: unique_pages=%d backends=%s",len(pages),",".join(backends))
     return list(pages.items())[:MAX_PAGES]
 
 def fallback(title,url):
