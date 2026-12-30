@@ -441,7 +441,7 @@ private fun DhammaScreen(
                                 Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                                     Text(source.name, color = WarmWhite, fontWeight = FontWeight.SemiBold)
                                     Text(source.category + " • " + source.description, color = Gold.copy(alpha = .78f), fontSize = 10.sp)
-                                    Text("ပြင်ပ Platform Link • ဖွင့်ရန်နှိပ်ပါ ↗", color = WarmWhite.copy(alpha = .55f), fontSize = 10.sp)
+                                    Text("Dhamma App အတွင်း ဖွင့်ရန်နှိပ်ပါ", color = WarmWhite.copy(alpha = .55f), fontSize = 10.sp)
                                 }
                             }
                         }
