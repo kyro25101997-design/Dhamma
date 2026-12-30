@@ -204,6 +204,8 @@ private fun DhammaScreen(
     var libraryItems by remember { mutableStateOf<List<LibraryItem>>(emptyList()) }
     var currentLibraryItem by remember { mutableStateOf<LibraryItem?>(null) }
     var isFullscreenVideo by remember { mutableStateOf(false) }
+    var selectedAudiobookSource by remember { mutableStateOf<com.dhamma.player.data.ExternalMediaSource?>(null) }
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
@@ -309,7 +311,6 @@ private fun DhammaScreen(
                 }
             }
             if (selectedSection == LibrarySection.MEDIA_HUB) {
-                val context = LocalContext.current
                 val mediaQuery = query.trim()
                 val mediaItems = ExternalMediaCatalog.items.filter {
                     mediaQuery.isBlank() || it.name.contains(mediaQuery, true) ||
@@ -431,7 +432,7 @@ private fun DhammaScreen(
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth().clickable {
                                     runCatching {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source.url)))
+                                        selectedAudiobookSource = source
                                     }.onFailure {
                                         Toast.makeText(context, "Link ဖွင့်မရပါ။", Toast.LENGTH_SHORT).show()
                                     }
@@ -758,6 +759,9 @@ private fun DhammaScreen(
                         }
                     }
                 }
+            }
+            selectedAudiobookSource?.let { source ->
+                EmbeddedAudiobookWebDialog(source = source, onDismiss = { selectedAudiobookSource = null })
             }
         }
     }
