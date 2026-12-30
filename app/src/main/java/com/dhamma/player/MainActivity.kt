@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -61,6 +62,7 @@ import com.dhamma.player.data.LibraryRepository
 import com.dhamma.player.data.LibraryItem
 import com.dhamma.player.data.LibrarySection
 import com.dhamma.player.data.MediaType
+import com.dhamma.player.data.ExternalMediaCatalog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -306,7 +308,56 @@ private fun DhammaScreen(
                     )
                 }
             }
-            if (selectedSection != LibrarySection.DHAMMA) {
+            if (selectedSection == LibrarySection.MEDIA_HUB) {
+                val context = LocalContext.current
+                val mediaQuery = query.trim()
+                val mediaItems = ExternalMediaCatalog.items.filter {
+                    mediaQuery.isBlank() || it.name.contains(mediaQuery, true) ||
+                        it.description.contains(mediaQuery, true) || it.category.contains(mediaQuery, true)
+                }
+                Text("Social • Video • Audio • AI • Recap • Learning • Website",
+                    color = WarmWhite.copy(alpha = .72f), fontSize = 11.sp,
+                    modifier = Modifier.padding(top = 7.dp, bottom = 8.dp))
+                OutlinedTextField(
+                    value = query, onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Platform၊ Website၊ AI၊ Recap ရှာရန်") },
+                    leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Gold, unfocusedBorderColor = Gold.copy(alpha = .35f),
+                        focusedTextColor = WarmWhite, unfocusedTextColor = WarmWhite,
+                        focusedLeadingIconColor = Gold, unfocusedLeadingIconColor = Gold
+                    )
+                )
+                Text("ပြင်ပရင်းမြစ် ${mediaItems.size} ခု • Link ဖွင့်ရန်နှိပ်ပါ",
+                    color = Gold, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 9.dp, bottom = 8.dp))
+                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(bottom = 12.dp)) {
+                    items(mediaItems, key = { it.url }) { source ->
+                        Surface(color = Maroon, shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().clickable {
+                                runCatching {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source.url)))
+                                }.onFailure {
+                                    Toast.makeText(context, "Link ဖွင့်မရပါ။", Toast.LENGTH_SHORT).show()
+                                }
+                            }) {
+                            Row(Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(source.name, color = WarmWhite, fontWeight = FontWeight.SemiBold)
+                                    Text(source.category + " • " + source.description,
+                                        color = Gold.copy(alpha = .78f), fontSize = 10.sp)
+                                    Text(source.url.removePrefix("https://").removeSuffix("/"),
+                                        color = WarmWhite.copy(alpha = .5f), fontSize = 10.sp)
+                                }
+                                Text("ဖွင့်ရန်  ↗", color = Gold, fontSize = 11.sp)
+                            }
+                        }
+                    }
+                }
+            } else if (selectedSection != LibrarySection.DHAMMA) {
                 val sectionItems = libraryItems.filter { it.section == selectedSection }
                 Text(
                     "${selectedSection.label} — ${sectionItems.size} ခု",
