@@ -2,6 +2,7 @@ package com.dhamma.player.data
 
 enum class LibrarySection(val label: String) {
     DHAMMA("တရားတော်"),
+    DHAMMA_VIDEO("တရားဗီဒီယို"),
     MUSIC("သီချင်း"),
     PODCAST("Podcast"),
     AUDIOBOOK("Audiobook"),

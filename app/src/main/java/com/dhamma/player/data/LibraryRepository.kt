@@ -70,7 +70,7 @@ class LibraryRepository(context: Context) {
         }
 
         addAll(scrapeDhammaDirectory("https://dhammadownload.com/AudioInMyanmar.htm", LibrarySection.DHAMMA))
-        addAll(scrapeDhammaDirectory("https://dhammadownload.com/VideoInMyanmar.htm", LibrarySection.DHAMMA))
+        addAll(scrapeDhammaDirectory("https://dhammadownload.com/VideoInMyanmar.htm", LibrarySection.DHAMMA_VIDEO))
         addAll(scrapeDhammaDirectory("https://dhammadownload.com/eBook-Myanmar.htm", LibrarySection.EBOOK))
         addAll(scrapeWinMettaBooks())
 
@@ -89,7 +89,7 @@ class LibraryRepository(context: Context) {
         .timeout(timeoutMs)
         .ignoreHttpErrors(true)
 
-    private fun scrapeDhammaDirectory(directoryUrl: String, section: LibrarySection): List<LibraryItem> {
+    private suspend fun scrapeDhammaDirectory(directoryUrl: String, section: LibrarySection): List<LibraryItem> {
         val root = runCatching { connect(directoryUrl).get() }.getOrNull() ?: return emptyList()
         val found = linkedMapOf<String, LibraryItem>()
         addDirectFiles(root, directoryUrl, section, "Dhamma Download", "", found)
@@ -104,13 +104,22 @@ class LibraryRepository(context: Context) {
         }.distinctBy { it.first }.take(280)
 
         // Keep the crawl bounded and polite; each directory links to the actual Sayadaw/topic pages.
-        pages.forEach { (pageUrl, pageTitle) ->
-            runCatching {
-                val doc = connect(pageUrl).get()
-                addDirectFiles(doc, pageUrl, section, "Dhamma Download", pageTitle, found)
-            }
+        val gate = Semaphore(4)
+        val pageItems = coroutineScope {
+            pages.map { (pageUrl, pageTitle) ->
+                async(Dispatchers.IO) {
+                    gate.withPermit {
+                        val pageFound = linkedMapOf<String, LibraryItem>()
+                        runCatching {
+                            val doc = connect(pageUrl).get()
+                            addDirectFiles(doc, pageUrl, section, "Dhamma Download", pageTitle, pageFound)
+                        }
+                        pageFound.values.toList()
+                    }
+                }
+            }.awaitAll().flatten()
         }
-        return found.values.toList()
+        return (found.values + pageItems).distinctBy { it.mediaUrl }
     }
 
     private fun addDirectFiles(
