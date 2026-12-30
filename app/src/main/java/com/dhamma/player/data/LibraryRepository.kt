@@ -84,6 +84,7 @@ class LibraryRepository(context: Context) {
             runCatching { addAll(scrapePodcast(feed)) }
         }
         addAll(scrapeCommonsMusic())
+        addAll(scrapeAmoMusic())
 
         val result = collected.values.toList()
         if (result.isNotEmpty()) saveCache(result)
@@ -222,6 +223,16 @@ class LibraryRepository(context: Context) {
             addDirectFiles(doc, pageUrl, LibrarySection.EBOOK, "WIN METTA", "", found)
         }
         return found.values.toList()
+    }
+
+    private fun scrapeAmoMusic(): List<LibraryItem> {
+        val pageUrl = "https://www.archivodemusicaoriginal.com/myanmar"
+        val doc = runCatching { connect(pageUrl).get() }.getOrNull() ?: return emptyList()
+        val found = linkedMapOf<String, LibraryItem>()
+        addDirectFiles(doc, pageUrl, LibrarySection.MUSIC, "Myanmar Music Archive", "", found)
+        return found.values
+            .filter { it.mediaType == MediaType.AUDIO }
+            .map { it.copy(license = "Creative Commons archive; non-commercial use only") }
     }
 
     private fun scrapeCommonsMusic(): List<LibraryItem> {
