@@ -14,12 +14,36 @@ data class ExternalMediaSource(
  */
 object ExternalMediaCatalog {
     val audiobookItems = listOf(
+        // User-prioritized Myanmar audiobook YouTube channels
+        ExternalMediaSource("Ivan Myanmar — အသံစာအုပ်", "YouTube • Audiobook", "ဘာသာပြန်နှင့် ဂန္ထဝင်ဝတ္ထု စ/ဆုံး။", "https://www.youtube.com/channel/UCPDmsYETiUoX-hd6t9gHhmg"),
+        ExternalMediaSource("BURMESE AUDIOBOOK ALBUM", "YouTube • Audiobook", "ရသစုံ အသံထွက်စာအုပ်များ။", "https://www.youtube.com/c/BURMESEAUDIOBOOKALBUM"),
+        ExternalMediaSource("Mushi — Myanmar Audio Books", "YouTube • Audiobook", "အချစ်နှင့် ဘဝအောင်မြင်ရေး စာအုပ်များ။", "https://www.youtube.com/@MushiChannel"),
+        ExternalMediaSource("Kuu Myanmar Audiobook", "YouTube • Audiobook", "မြန်မာဝတ္ထုရှည်နှင့် ဝတ္ထုတိုများ။", "https://www.youtube.com/channel/UCoETdMdlYyVLSj7ihPp-ITA"),
+        ExternalMediaSource("Myanmar Audiobook — World Classics", "YouTube • Audiobook", "ကမ္ဘာကျော်ဝတ္ထုတို ဘာသာပြန်များ။", "https://www.youtube.com/channel/UCYRJM7Js5nV4RHcKpNRAniA"),
+        ExternalMediaSource("စာဖတ်ပြမယ် — Myanmar Audiobook", "YouTube • Audiobook", "မြန်မာအသံစာအုပ် စုစည်းမှု။", "https://www.youtube.com/@-myanmaraudiobook1802"),
+        ExternalMediaSource("audio books myanmar", "YouTube • Audiobook", "အချစ်နှင့် ရသဝတ္ထု အသံစာအုပ်များ။", "https://www.youtube.com/@audiobooksmyanmar-l2g"),
+        ExternalMediaSource("MM AudioBook Channel", "YouTube • Audiobook", "မြန်မာအသံစာအုပ်များ။", "https://www.youtube.com/channel/UCJsN6-SgowgoR3tCvMSpERA"),
+        ExternalMediaSource("Sharing by STZ", "YouTube • Audiobook & Book Recap", "တက်ကျမ်း၊ စီးပွားရေးနှင့် စာအုပ်အနှစ်ချုပ်များ။", "https://www.youtube.com/channel/UC4C1ZUNMoCdu-OF-HKBjrzw"),
+        ExternalMediaSource("PP Audiobook", "YouTube • Audiobook", "ဂမ္ဘီရနှင့် ဖြစ်ရပ်ဆန်းကြယ် ဇာတ်လမ်းများ။", "https://www.youtube.com/@PP_Audiobook"),
+        ExternalMediaSource("Podcast by Pyae Sone", "YouTube • Audiobook & Podcast", "သုတ၊ ရသ၊ ဟာသနှင့် ဘာသာပြန် ရှားပါးစာအုပ် စ/ဆုံး။", "https://www.youtube.com/@podcastbypyaesone"),
+        ExternalMediaSource("Yarza Min Gaung — ရာဇမင်းခေါင်", "YouTube • Playlist", "ဂမ္ဘီရ၊ လျှို့ဝှက်ဆန်းကြယ်နှင့် ဝတ္ထုရှည် စ/ဆုံး Playlist။", "https://www.youtube.com/playlist?list=PLZ8LAZbIQFWc6CBV1oF023wtqkP5k5LA4"),
+        ExternalMediaSource("MYANMAR AUDIO BOOK — Alfred Joseph", "YouTube • Audiobook", "မြန်မာဝတ္ထု အသံစာအုပ်များ။", "https://www.youtube.com/@alfredjoseph9389"),
+        ExternalMediaSource("MM AudioBook Channel 12", "YouTube • Audiobook", "မြန်မာအသံထွက်စာအုပ် စုစည်းမှု။", "https://www.youtube.com/@MM-AudioBookChannel12"),
+
+        // User-prioritized Myanmar podcast channels and playlists
+        ExternalMediaSource("Burma Podcast Network", "YouTube • Podcast", "လူမှုရေး၊ ဗဟုသုတနှင့် စကားဝိုင်းပေါင်းစုံ။", "https://www.youtube.com/@burmapodcastnetwork"),
+        ExternalMediaSource("Olive Myanmar Podcast", "YouTube • Podcast", "စိတ်ခွန်အားနှင့် နေထိုင်မှုဘဝဆိုင်ရာ။", "https://www.youtube.com/channel/UC6RsEP_Cat1e2woXhR_yWKw"),
+        ExternalMediaSource("Insight Myanmar Podcast", "YouTube • Playlist", "မြန်မာ့အရေး၊ ယဉ်ကျေးမှုနှင့် ဓမ္မအမြင် အင်တာဗျူးများ။", "https://www.youtube.com/playlist?list=PLuOS_2GTdPAH3wdEcBlb1QEd-nnz-z9qn"),
+        ExternalMediaSource("Podcasts By TK — Burmese Podcasts", "YouTube • Playlist", "ကိုယ်ရည်ကိုယ်သွေး မြှင့်တင်ရေးနှင့် အတွေးအမြင်။", "https://www.youtube.com/playlist?list=PLUGK0AIKrLN7-FjYi6b7Qrt1gI5fY2IF6"),
+        ExternalMediaSource("Mizzima Daily News Podcast", "YouTube • Playlist", "နေ့စဉ် သတင်းနှင့် ရေဒီယိုအစီအစဉ်။", "https://www.youtube.com/playlist?list=PL1FfogmNIjcQ1NRSMN_FW7WSKz-ssPTpM"),
+        ExternalMediaSource("Build Myanmar — Media", "YouTube • Podcast", "လူငယ်၊ စီးပွားရေးနှင့် နည်းပညာ ဆွေးနွေးခန်းများ။", "https://www.youtube.com/@BuildMyanmarMedia"),
+
+        // Existing podcast / audiobook sources retained after the prioritized YouTube list
         ExternalMediaSource("K Sharing Audiobook", "Podcast • 294 episodes", "မြန်မာအသံစာအုပ်များ။ Spotify/Apple Podcasts မှ နားဆင်ရန်။", "https://open.spotify.com/show/7KiySJJXiT8kdqDL2pl9RQ"),
         ExternalMediaSource("K Sharing Audiobook — Telegram", "Telegram Channel", "Audiobook channel နှင့် တင်ထားသော အကြောင်းအရာများ။", "https://t.me/ksharingaudiobookofficial"),
         ExternalMediaSource("စာဖတ်ပြမယ် — Win Ei", "Audiobook Podcast", "Win Ei ဖတ်ပြသော မြန်မာအသံစာအုပ်များ။", "https://podcasts.apple.com/mm/podcast/%E1%80%85-%E1%80%96%E1%80%90-%E1%80%95-%E1%80%99%E1%80%9A-myanmar-audiobook/id1574862502"),
         ExternalMediaSource("စာဖတ်ပြမယ် — YouTube", "YouTube Channel", "Win Ei ၏ Audiobook channel။", "https://youtube.com/channel/UCpKwVXFL1Ixu2gl9Icvt8A"),
-        ExternalMediaSource("LinYoungChe — Myanmar Audiobooks", "YouTube Channel", "မြန်မာဝတ္ထု၊ ပုံပြင်နှင့် ဂန္ထဝင်စာပေ အသံစာအုပ်များ။", "https://www.youtube.com/@LinYoungChe"),
-        ExternalMediaSource("Mushi — Myanmar Audio Books", "YouTube Channel", "မြန်မာအသံစာအုပ် channel။ မူပိုင်ခွင့်အခြေအနေကို စာအုပ်တစ်အုပ်ချင်းစီ စစ်ဆေးရန်။", "https://www.youtube.com/@MushiChannel")
+        ExternalMediaSource("LinYoungChe — Myanmar Audiobooks", "YouTube Channel", "မြန်မာဝတ္ထု၊ ပုံပြင်နှင့် ဂန္ထဝင်စာပေ အသံစာအုပ်များ။", "https://www.youtube.com/@LinYoungChe")
     )
 
     val items = listOf(
