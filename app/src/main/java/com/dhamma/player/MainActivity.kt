@@ -5,10 +5,20 @@ import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import com.dhamma.player.data.LibraryRefreshWorker
+import java.util.concurrent.TimeUnit
 import android.widget.Toast
+import android.content.Intent
+import android.graphics.Color as AndroidColor
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -39,11 +49,16 @@ import androidx.compose.ui.unit.sp
 import androidx.media3.common.MediaItem
 import androidx.media3.common.C
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import com.dhamma.player.data.DhammaRepository
 import com.dhamma.player.data.DhammaTrack
 import com.dhamma.player.data.DhammaCategory
 import com.dhamma.player.data.classifyDhammaTitle
 import com.dhamma.player.data.Sayadaw
+import com.dhamma.player.data.LibraryRepository
+import com.dhamma.player.data.LibraryItem
+import com.dhamma.player.data.LibrarySection
+import com.dhamma.player.data.MediaType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -55,11 +70,24 @@ private val WarmWhite = Color(0xFFFFF8EC)
 
 class MainActivity : ComponentActivity() {
     private lateinit var repository: DhammaRepository
+    private lateinit var libraryRepository: LibraryRepository
     private var player: ExoPlayer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         repository = DhammaRepository(this)
+        libraryRepository = LibraryRepository(this)
+        val refreshConstraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+        val refreshRequest = PeriodicWorkRequestBuilder<LibraryRefreshWorker>(12, TimeUnit.HOURS)
+            .setConstraints(refreshConstraints)
+            .build()
+        WorkManager.getInstance(applicationContext).enqueueUniquePeriodicWork(
+            "direct_media_library_refresh",
+            ExistingPeriodicWorkPolicy.KEEP,
+            refreshRequest
+        )
         player = ExoPlayer.Builder(this).build()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(
@@ -73,8 +101,10 @@ class MainActivity : ComponentActivity() {
             )) {
                 DhammaScreen(
                     repository = repository,
+                    libraryRepository = libraryRepository,
                     player = requireNotNull(player),
-                    onDownload = ::downloadTrack
+                    onDownload = ::downloadTrack,
+                    onLibraryDownload = ::downloadLibraryItem
                 )
             }
         }
@@ -105,6 +135,38 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun downloadLibraryItem(item: LibraryItem) {
+        runCatching {
+            val extension = when (item.mediaType) {
+                MediaType.AUDIO -> when {
+                    item.mimeType.contains("ogg") -> "ogg"
+                    item.mimeType.contains("mp4") -> "m4a"
+                    item.mimeType.contains("wav") -> "wav"
+                    item.mimeType.contains("flac") -> "flac"
+                    else -> "mp3"
+                }
+                MediaType.VIDEO -> if (item.mimeType.contains("webm")) "webm" else "mp4"
+                MediaType.PDF -> "pdf"
+            }
+            val safeName = item.title.replace(Regex("[^\\\\p{L}\\\\p{N}._-]+"), "_")
+                .trim('_').take(90).ifBlank { "media_file" }
+            val request = DownloadManager.Request(Uri.parse(item.mediaUrl))
+                .setTitle(item.title)
+                .setDescription("ဖိုင်ကို ဒေါင်းလုဒ်လုပ်နေသည်")
+                .setMimeType(item.mimeType.ifBlank { "application/octet-stream" })
+                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                .setDestinationInExternalPublicDir(
+                    Environment.DIRECTORY_DOWNLOADS,
+                    "DhammaLibrary/${item.section.name}/$safeName.$extension"
+                )
+            (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).enqueue(request)
+        }.onSuccess {
+            Toast.makeText(this, "ဒေါင်းလုဒ်စတင်ပါပြီ — Downloads/DhammaLibrary", Toast.LENGTH_LONG).show()
+        }.onFailure {
+            Toast.makeText(this, "ဒေါင်းလုဒ်မစနိုင်ပါ။ ထပ်ကြိုးစားပါ။", Toast.LENGTH_LONG).show()
+        }
+    }
+
     override fun onDestroy() {
         player?.release()
         player = null
@@ -116,8 +178,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun DhammaScreen(
     repository: DhammaRepository,
+    libraryRepository: LibraryRepository,
     player: ExoPlayer,
-    onDownload: (DhammaTrack) -> Unit
+    onDownload: (DhammaTrack) -> Unit,
+    onLibraryDownload: (LibraryItem) -> Unit
 ) {
     var sayadaws by remember { mutableStateOf<List<Sayadaw>>(emptyList()) }
     var tracks by remember { mutableStateOf<List<DhammaTrack>>(emptyList()) }
@@ -132,9 +196,17 @@ private fun DhammaScreen(
     var isPlaying by remember { mutableStateOf(false) }
     var seekFraction by remember { mutableFloatStateOf(0f) }
     var isSeeking by remember { mutableStateOf(false) }
+    var selectedSection by remember { mutableStateOf(LibrarySection.DHAMMA) }
+    var libraryItems by remember { mutableStateOf<List<LibraryItem>>(emptyList()) }
+    var currentLibraryItem by remember { mutableStateOf<LibraryItem?>(null) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
+        libraryItems = libraryRepository.loadCached()
+        launch {
+            runCatching { libraryRepository.refreshAll() }
+                .onSuccess { libraryItems = it }
+        }
         sayadaws = repository.getSayadaws()
         loading = false
         message = if (sayadaws.isEmpty()) "အင်တာနက်ချိတ်ဆက်ပြီး ပြန်လည်ကြိုးစားပါ။" else ""
@@ -185,6 +257,8 @@ private fun DhammaScreen(
                     IconButton(onClick = {
                         loading = true
                         scope.launch {
+                            runCatching { libraryRepository.refreshAll() }
+                                .onSuccess { libraryItems = it }
                             runCatching { repository.refreshSayadaws() }
                                 .onSuccess {
                                     sayadaws = it
@@ -204,7 +278,86 @@ private fun DhammaScreen(
         Column(
             Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp)
         ) {
-            if (selected == null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                    .padding(top = 6.dp, bottom = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                LibrarySection.values().forEach { section ->
+                    FilterChip(
+                        selected = selectedSection == section,
+                        onClick = {
+                            selectedSection = section
+                            selected = null
+                            currentTrack = null
+                            currentLibraryItem = null
+                            if (section == LibrarySection.DHAMMA) message = ""
+                        },
+                        label = { Text(section.label, fontSize = 12.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Gold,
+                            selectedLabelColor = DeepMaroon,
+                            labelColor = WarmWhite
+                        )
+                    )
+                }
+            }
+            if (selectedSection != LibrarySection.DHAMMA) {
+                val sectionItems = libraryItems.filter { it.section == selectedSection }
+                Text(
+                    "${selectedSection.label} — ${sectionItems.size} ခု",
+                    color = Gold,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 8.dp, bottom = 8.dp)
+                )
+                if (sectionItems.isEmpty()) {
+                    Text(
+                        if (loading) "အကြောင်းအရာများ ရယူနေပါတယ်…" else "Direct ဖွင့်နိုင်သော ဖိုင် မတွေ့သေးပါ။ ပြန်လည်ရယူရန် Refresh ကိုနှိပ်ပါ။",
+                        color = WarmWhite.copy(alpha = .7f),
+                        modifier = Modifier.padding(vertical = 12.dp)
+                    )
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        contentPadding = PaddingValues(bottom = 12.dp)
+                    ) {
+                        items(sectionItems, key = { it.id }) { item ->
+                            Surface(color = Maroon, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                                Row(
+                                    Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(item.title, color = WarmWhite, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                        Text(
+                                            listOf(item.creator, item.source, item.mediaType.label, item.license).filter { it.isNotBlank() }.joinToString(" • "),
+                                            color = Gold.copy(alpha = .75f),
+                                            fontSize = 10.sp,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    if (item.mediaType != MediaType.PDF) {
+                                        IconButton(onClick = {
+                                            currentTrack = null
+                                            currentLibraryItem = item
+                                            player.setMediaItem(MediaItem.fromUri(item.mediaUrl))
+                                            player.prepare()
+                                            player.play()
+                                        }) {
+                                            Icon(Icons.Default.PlayArrow, "တိုက်ရိုက်ဖွင့်ရန်", tint = Gold)
+                                        }
+                                    }
+                                    IconButton(onClick = { onLibraryDownload(item) }) {
+                                        Icon(Icons.Default.Download, "တိုက်ရိုက်ဒေါင်းလုဒ်", tint = Gold)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (selected == null) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
@@ -362,6 +515,7 @@ private fun DhammaScreen(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 IconButton(onClick = {
+                                    currentLibraryItem = null
                                     currentTrack = track
                                     player.setMediaItem(MediaItem.fromUri(track.audioUrl))
                                     player.prepare()
@@ -384,6 +538,35 @@ private fun DhammaScreen(
                     color = WarmWhite.copy(alpha = .7f),
                     modifier = Modifier.padding(vertical = 10.dp)
                 )
+            }
+
+            currentLibraryItem?.let { item ->
+                Surface(
+                    color = Color(0xFF241019),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
+                ) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text(item.title, color = Gold, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (item.mediaType == MediaType.VIDEO) {
+                            AndroidView(
+                                factory = { context -> PlayerView(context).apply { this.player = player; useController = true } },
+                                update = { it.player = player },
+                                modifier = Modifier.fillMaxWidth().height(210.dp)
+                            )
+                        } else {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                TextButton(onClick = { player.pause(); player.seekTo(0L) }) { Text("Stop", color = WarmWhite) }
+                                TextButton(onClick = { player.play() }) { Text("Play / Resume", color = Gold) }
+                            }
+                        }
+                        TextButton(onClick = { onLibraryDownload(item) }) {
+                            Icon(Icons.Default.Download, null, tint = Gold)
+                            Spacer(Modifier.width(5.dp))
+                            Text("Download", color = Gold)
+                        }
+                    }
+                }
             }
 
             currentTrack?.let { track ->
