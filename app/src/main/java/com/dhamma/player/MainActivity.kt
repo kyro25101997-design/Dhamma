@@ -80,7 +80,7 @@ class MainActivity : ComponentActivity() {
         val refreshConstraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val refreshRequest = PeriodicWorkRequestBuilder<LibraryRefreshWorker>(12, TimeUnit.HOURS)
+        val refreshRequest = PeriodicWorkRequestBuilder<LibraryRefreshWorker>(6, TimeUnit.HOURS)
             .setConstraints(refreshConstraints)
             .build()
         WorkManager.getInstance(applicationContext).enqueueUniquePeriodicWork(
@@ -148,7 +148,7 @@ class MainActivity : ComponentActivity() {
                 MediaType.VIDEO -> if (item.mimeType.contains("webm")) "webm" else "mp4"
                 MediaType.PDF -> "pdf"
             }
-            val safeName = item.title.replace(Regex("[^\\\\p{L}\\\\p{N}._-]+"), "_")
+            val safeName = item.title.replace(Regex("[^\\p{L}\\p{N}._-]+"), "_")
                 .trim('_').take(90).ifBlank { "media_file" }
             val request = DownloadManager.Request(Uri.parse(item.mediaUrl))
                 .setTitle(item.title)

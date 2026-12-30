@@ -48,11 +48,15 @@ class DhammaRepository(context: Context) {
     suspend fun getTracks(sayadaw: Sayadaw): List<DhammaTrack> = withContext(Dispatchers.IO) {
         val doc = Jsoup.connect(sayadaw.pageUrl).userAgent("Mozilla/5.0").timeout(timeoutMs).get()
         val tracks = linkedMapOf<String, DhammaTrack>()
-        doc.select("a[href]").forEach { a ->
-            val url = a.absUrl("href")
+        doc.select("a[href], audio[src], source[src]").forEach { node ->
+            val attribute = if (node.hasAttr("href")) "href" else "src"
+            val url = node.absUrl(attribute)
             val path = runCatching { URI(url).path.orEmpty() }.getOrDefault("")
-            if (path.lowercase(Locale.ROOT).endsWith(".mp3")) {
-                val title = a.text().replace(Regex("\\s+"), " ").trim()
+            val mime = node.attr("type").lowercase(Locale.ROOT)
+            val isAudio = path.lowercase(Locale.ROOT).endsWith(".mp3") ||
+                (mime.startsWith("audio/") && path.lowercase(Locale.ROOT).endsWith(".mp3"))
+            if (url.startsWith("https://") && isAudio) {
+                val title = node.text().replace(Regex("\\s+"), " ").trim()
                     .ifBlank { path.substringAfterLast('/').substringBeforeLast('.').replace('-', ' ') }
                 tracks.putIfAbsent(url, DhammaTrack(title, url))
             }
