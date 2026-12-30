@@ -196,10 +196,29 @@ class LibraryRepository(context: Context) {
 
     private fun discoverAppleFeed(id: String): String {
         if (id.isBlank()) return ""
-        return runCatching {
-            val body = connect("https://itunes.apple.com/lookup?id=$id").ignoreContentType(true).execute().body()
-            JSONObject(body).optJSONArray("results")?.optJSONObject(0)?.optString("feedUrl").orEmpty()
-        }.getOrDefault("")
+
+        // Apple Podcasts availability differs by storefront. Try several public
+        // storefronts so a show listed in SG/UK/AU is not silently treated as empty.
+        val storefronts = listOf("us", "sg", "gb", "au", "ca")
+        for (country in storefronts) {
+            val feedUrl = runCatching {
+                val endpoint = "https://itunes.apple.com/lookup?id=$id&entity=podcast&country=$country"
+                val response = connect(endpoint)
+                    .ignoreContentType(true)
+                    .header("Accept", "application/json")
+                    .execute()
+                if (response.statusCode() !in 200..299) return@runCatching ""
+                val json = JSONObject(response.body())
+                val results = json.optJSONArray("results") ?: return@runCatching ""
+                for (index in 0 until results.length()) {
+                    val candidate = results.optJSONObject(index)?.optString("feedUrl").orEmpty()
+                    if (candidate.startsWith("https://")) return@runCatching candidate
+                }
+                ""
+            }.getOrDefault("")
+            if (feedUrl.isNotBlank()) return feedUrl
+        }
+        return ""
     }
 
     private fun classifyPodcast(default: LibrarySection, title: String, description: String): LibrarySection {
