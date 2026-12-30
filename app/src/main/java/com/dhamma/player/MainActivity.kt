@@ -19,6 +19,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -199,6 +201,7 @@ private fun DhammaScreen(
     var selectedSection by remember { mutableStateOf(LibrarySection.DHAMMA) }
     var libraryItems by remember { mutableStateOf<List<LibraryItem>>(emptyList()) }
     var currentLibraryItem by remember { mutableStateOf<LibraryItem?>(null) }
+    var isFullscreenVideo by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
@@ -291,6 +294,7 @@ private fun DhammaScreen(
                             selected = null
                             currentTrack = null
                             currentLibraryItem = null
+                            isFullscreenVideo = false
                             if (section == LibrarySection.DHAMMA) message = ""
                         },
                         label = { Text(section.label, fontSize = 12.sp) },
@@ -341,6 +345,7 @@ private fun DhammaScreen(
                                     if (item.mediaType != MediaType.PDF) {
                                         IconButton(onClick = {
                                             currentTrack = null
+                                            isFullscreenVideo = false
                                             currentLibraryItem = item
                                             player.setMediaItem(MediaItem.fromUri(item.mediaUrl))
                                             player.prepare()
@@ -549,11 +554,18 @@ private fun DhammaScreen(
                     Column(Modifier.padding(12.dp)) {
                         Text(item.title, color = Gold, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (item.mediaType == MediaType.VIDEO) {
-                            AndroidView(
-                                factory = { context -> PlayerView(context).apply { this.player = player; useController = true } },
-                                update = { it.player = player },
-                                modifier = Modifier.fillMaxWidth().height(210.dp)
-                            )
+                            if (!isFullscreenVideo) {
+                                AndroidView(
+                                    factory = { context -> PlayerView(context).apply { this.player = player; useController = true } },
+                                    update = { it.player = player },
+                                    modifier = Modifier.fillMaxWidth().height(210.dp)
+                                )
+                            }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                                TextButton(onClick = { player.pause(); player.seekTo(0L) }) { Text("Stop", color = WarmWhite) }
+                                TextButton(onClick = { player.play() }) { Text("Resume", color = Gold) }
+                                TextButton(onClick = { isFullscreenVideo = true }) { Text("Full Screen", color = Gold) }
+                            }
                         } else {
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                                 TextButton(onClick = { player.pause(); player.seekTo(0L) }) { Text("Stop", color = WarmWhite) }
@@ -564,6 +576,29 @@ private fun DhammaScreen(
                             Icon(Icons.Default.Download, null, tint = Gold)
                             Spacer(Modifier.width(5.dp))
                             Text("Download", color = Gold)
+                        }
+                    }
+                }
+            }
+
+            if (isFullscreenVideo && currentLibraryItem?.mediaType == MediaType.VIDEO) {
+                Dialog(
+                    onDismissRequest = { isFullscreenVideo = false },
+                    properties = DialogProperties(usePlatformDefaultWidth = false)
+                ) {
+                    Surface(Modifier.fillMaxSize(), color = Color.Black) {
+                        Box(Modifier.fillMaxSize()) {
+                            AndroidView(
+                                factory = { context -> PlayerView(context).apply { this.player = player; useController = true } },
+                                update = { it.player = player },
+                                modifier = Modifier.fillMaxSize()
+                            )
+                            TextButton(
+                                onClick = { isFullscreenVideo = false },
+                                modifier = Modifier.align(Alignment.TopEnd).padding(12.dp)
+                            ) {
+                                Text("ပိတ်ရန်", color = WarmWhite)
+                            }
                         }
                     }
                 }
